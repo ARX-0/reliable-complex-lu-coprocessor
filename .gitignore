@@ -24,4 +24,4 @@ __pycache__/
 *.pyc
 reports/crash/
 !reports/**/*.log
-host_test
+sw/host_test/host_test
