@@ -1,0 +1,10 @@
+title: Reliable Complex LU Coprocessor
+description: Reliability-aware, run-time-sized complex LU decomposition coprocessor for Zynq-7020 / PYNQ-Z2 (Vitis HLS)
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+include: [docs]
+exclude: [hls, sw, scripts, tools, reports, .github, "*.cff", NOTICE]

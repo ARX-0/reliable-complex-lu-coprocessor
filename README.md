@@ -1,5 +1,11 @@
 # Reliable Complex LU Coprocessor
 
+[![csim](https://github.com/ARX-0/reliable-complex-lu-coprocessor/actions/workflows/csim.yml/badge.svg)](https://github.com/ARX-0/reliable-complex-lu-coprocessor/actions/workflows/csim.yml)
+[![release](https://img.shields.io/github/v/release/ARX-0/reliable-complex-lu-coprocessor)](https://github.com/ARX-0/reliable-complex-lu-coprocessor/releases/latest)
+[![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
+**Website:** https://arx-0.github.io/reliable-complex-lu-coprocessor/  ·  **Prebuilt bitstreams:** [v1.0 release](https://github.com/ARX-0/reliable-complex-lu-coprocessor/releases/tag/v1.0)
+
 A reliability-aware, run-time-sized complex single-precision LU coprocessor for the Zynq-7020 (PYNQ-Z2).
 It is a streaming three-stage pipeline (configuration read, elimination, write-out) built around a
 triangular systolic array of pivot, diagonal and off-diagonal processing elements. The matrix order
@@ -81,6 +87,18 @@ platform has no PS UART.
 | 8 | 91 | 12894 | 12502 | 32 | 0.321 | 103.3 | 1.741 | 0.251 | 123-9877 |
 | 16 | 172 | 17596 | 28656 | 32 | 0.280 | 102.9 | 2.078 | 0.583 | 119-2467 |
 <!-- RESULTS:END -->
+
+## Prebuilt hardware (v1.0)
+The [v1.0 release](https://github.com/ARX-0/reliable-complex-lu-coprocessor/releases/tag/v1.0) provides, for every tile width
+W = 1, 2, 4, 8, 16, a PYNQ-Z2 bitstream (`lup_accel_pynqz2_W<W>.bit`) and a hardware export with the bitstream included
+(`lup_accel_pynqz2_W<W>.xsa`, for Vitis), built with Vivado 2025.2 at 100 MHz with the PYNQ-Z2 board preset, plus `SHA256SUMS`.
+W = 4 is the default operating point. To run on the board, see [sw/baremetal/README.md](sw/baremetal/README.md).
+
+## On-board validation
+On a PYNQ-Z2 the W = 4 build passed **94/94 frames** of the on-target suite (30-frame order sweep and 64 random frames,
+including zero, tiny-pivot and rank-deficient matrices), each checked against a double-precision LU on the processor.
+Logs: [reports/board/](reports/board/). Resource, timing and power figures are post-route Vivado results (power: vectorless estimate).
+
 
 Full table: [docs/results.md](docs/results.md).
 
