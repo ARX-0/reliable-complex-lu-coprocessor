@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Reliable Complex LU Coprocessor"
+type: software
+authors:
+  - given-names: "Sreejeesh"
+    family-names: "S.G"
+  - given-names: "R"
+    family-names: "Sakthivel"
+  - given-names: "Jayaraj U"
+    family-names: "Kidav"
+  - given-names: "Athi Ram"
+    family-names: "R S"
+repository-code: "https://github.com/ARX-0/reliable-complex-lu-coprocessor"
+license: Apache-2.0
+preferred-citation:
+  type: conference-paper
+  title: "A Reliability-Aware, Parameterizable Complex LU Decomposition Coprocessor on FPGA for MVDR Adaptive Beamforming"
+  authors:
+    - given-names: "Sreejeesh"
+      family-names: "S.G"
+    - given-names: "R"
+      family-names: "Sakthivel"
+    - given-names: "Jayaraj U"
+      family-names: "Kidav"
+    - given-names: "Athi Ram"
+      family-names: "R S"
+  collection-title: "Proceedings of NICEDT 2027, Lecture Notes in Networks and Systems (LNNS)"
+  conference:
+    name: "NICEDT 2027"
+  publisher:
+    name: "Springer"
+  notes: "To appear."
+  year: 2027

@@ -1,0 +1,227 @@
+
+
+================================================================
+== Vitis HLS Report for 'lup_accel'
+================================================================
+* Date:           Wed Dec  2 22:21:23 2026
+
+* Version:        2025.2 (Build 6295257 on Nov 14 2025)
+* Project:        comp
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.256 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+-----------+-----+------+----------+
+    |  Latency (cycles) |  Latency (absolute)  |  Interval  | Pipeline |
+    |   min   |   max   |    min   |    max    | min |  max |   Type   |
+    +---------+---------+----------+-----------+-----+------+----------+
+    |      119|     2467|  1.190 us|  24.670 us|  104|  1897|  dataflow|
+    +---------+---------+----------+-----------+-----+------+----------+
+
+    + Detail: 
+        * Instance: 
+        +----------------+-------------+---------+---------+-----------+-----------+-----+------+---------+
+        |                |             |  Latency (cycles) |   Latency (absolute)  |  Interval  | Pipeline|
+        |    Instance    |    Module   |   min   |   max   |    min    |    max    | min |  max |   Type  |
+        +----------------+-------------+---------+---------+-----------+-----------+-----+------+---------+
+        |read_config_U0  |read_config  |        1|        1|  10.000 ns|  10.000 ns|    1|     1|       no|
+        |load_and_lu_U0  |load_and_lu  |      103|     1896|   1.030 us|  18.960 us|  103|  1896|       no|
+        |store_lu_U0     |store_lu     |       13|      568|   0.130 us|   5.680 us|   13|   568|       no|
+        +----------------+-------------+---------+---------+-----------+-----------+-----+------+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|      6|    -|
+|FIFO             |        -|    -|     297|    204|    -|
+|Instance         |        0|  172|   32824|  38269|    0|
+|Memory           |       64|    -|       0|      0|    0|
+|Multiplexer      |        -|    -|       0|      9|    -|
+|Register         |        -|    -|       1|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |       64|  172|   33122|  38488|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |       22|   78|      31|     72|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------+---------------+---------+-----+-------+-------+-----+
+    |     Instance    |     Module    | BRAM_18K| DSP |   FF  |  LUT  | URAM|
+    +-----------------+---------------+---------+-----+-------+-------+-----+
+    |control_s_axi_U  |control_s_axi  |        0|    0|     36|     40|    0|
+    |load_and_lu_U0   |load_and_lu    |        0|  164|  31210|  34329|    0|
+    |read_config_U0   |read_config    |        0|    0|     10|    186|    0|
+    |store_lu_U0      |store_lu       |        0|    8|   1568|   3714|    0|
+    +-----------------+---------------+---------+-----+-------+-------+-----+
+    |Total            |               |        0|  172|  32824|  38269|    0|
+    +-----------------+---------------+---------+-----+-------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +--------------+-----------------------+---------+---+----+-----+------+-----+------+-------------+
+    |    Memory    |         Module        | BRAM_18K| FF| LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +--------------+-----------------------+---------+---+----+-----+------+-----+------+-------------+
+    |LU_real_U     |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_1_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_2_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_3_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_4_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_5_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_6_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_7_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_8_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_9_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_10_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_11_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_12_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_13_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_14_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_real_15_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_U     |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_1_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_2_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_3_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_4_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_5_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_6_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_7_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_8_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_9_U   |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_10_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_11_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_12_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_13_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_14_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |LU_imag_15_U  |LU_real_RAM_AUTO_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    +--------------+-----------------------+---------+---+----+-----+------+-----+------+-------------+
+    |Total         |                       |       64|  0|   0|    0|   512| 1024|    32|        16384|
+    +--------------+-----------------------+---------+---+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    +----------------+---------+----+----+-----+------+-----+---------+
+    |      Name      | BRAM_18K| FF | LUT| URAM| Depth| Bits| Size:D*B|
+    +----------------+---------+----+----+-----+------+-----+---------+
+    |eps_to_store_U  |        0|  99|   0|    -|     2|   32|       64|
+    |n_to_load_U     |        0|  99|   0|    -|     2|   32|       64|
+    |n_to_store_U    |        0|  99|   0|    -|     2|   32|       64|
+    +----------------+---------+----+----+-----+------+-----+---------+
+    |Total           |        0| 297|   0|    0|     6|   96|      192|
+    +----------------+---------+----+----+-----+------+-----+---------+
+
+    * Expression: 
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |           Variable Name          | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |ap_channel_done_LU_imag_15        |       and|   0|  0|   2|           1|           1|
+    |ap_idle                           |       and|   0|  0|   2|           1|           1|
+    |ap_sync_channel_write_LU_imag_15  |        or|   0|  0|   2|           1|           1|
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |Total                             |          |   0|  0|   6|           3|           3|
+    +----------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------------------+----+-----------+-----+-----------+
+    |                 Name                 | LUT| Input Size| Bits| Total Bits|
+    +--------------------------------------+----+-----------+-----+-----------+
+    |ap_sync_reg_channel_write_LU_imag_15  |   9|          2|    1|          2|
+    +--------------------------------------+----+-----------+-----+-----------+
+    |Total                                 |   9|          2|    1|          2|
+    +--------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------+---+----+-----+-----------+
+    |                 Name                 | FF| LUT| Bits| Const Bits|
+    +--------------------------------------+---+----+-----+-----------+
+    |ap_sync_reg_channel_write_LU_imag_15  |  1|   0|    1|          0|
+    +--------------------------------------+---+----+-----+-----------+
+    |Total                                 |  1|   0|    1|          0|
+    +--------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+-----------------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |     Source Object     |    C Type    |
++-----------------------+-----+-----+------------+-----------------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|       s_axi|                control|   return void|
+|s_axi_control_AWREADY  |  out|    1|       s_axi|                control|   return void|
+|s_axi_control_AWADDR   |   in|    4|       s_axi|                control|   return void|
+|s_axi_control_WVALID   |   in|    1|       s_axi|                control|   return void|
+|s_axi_control_WREADY   |  out|    1|       s_axi|                control|   return void|
+|s_axi_control_WDATA    |   in|   32|       s_axi|                control|   return void|
+|s_axi_control_WSTRB    |   in|    4|       s_axi|                control|   return void|
+|s_axi_control_ARVALID  |   in|    1|       s_axi|                control|   return void|
+|s_axi_control_ARREADY  |  out|    1|       s_axi|                control|   return void|
+|s_axi_control_ARADDR   |   in|    4|       s_axi|                control|   return void|
+|s_axi_control_RVALID   |  out|    1|       s_axi|                control|   return void|
+|s_axi_control_RREADY   |   in|    1|       s_axi|                control|   return void|
+|s_axi_control_RDATA    |  out|   32|       s_axi|                control|   return void|
+|s_axi_control_RRESP    |  out|    2|       s_axi|                control|   return void|
+|s_axi_control_BVALID   |  out|    1|       s_axi|                control|   return void|
+|s_axi_control_BREADY   |   in|    1|       s_axi|                control|   return void|
+|s_axi_control_BRESP    |  out|    2|       s_axi|                control|   return void|
+|ap_clk                 |   in|    1|  ap_ctrl_hs|              lup_accel|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_hs|              lup_accel|  return value|
+|interrupt              |  out|    1|  ap_ctrl_hs|              lup_accel|  return value|
+|A_stream_TDATA         |   in|   32|        axis|      A_stream_V_data_V|       pointer|
+|A_stream_TKEEP         |   in|    4|        axis|      A_stream_V_keep_V|       pointer|
+|A_stream_TSTRB         |   in|    4|        axis|      A_stream_V_strb_V|       pointer|
+|A_stream_TLAST         |   in|    1|        axis|      A_stream_V_last_V|       pointer|
+|A_stream_TDEST         |   in|    2|        axis|      A_stream_V_dest_V|       pointer|
+|A_stream_TVALID        |   in|    1|        axis|      A_stream_V_dest_V|       pointer|
+|A_stream_TREADY        |  out|    1|        axis|      A_stream_V_dest_V|       pointer|
+|Config_in_TDATA        |   in|   32|        axis|     Config_in_V_data_V|       pointer|
+|Config_in_TKEEP        |   in|    4|        axis|     Config_in_V_keep_V|       pointer|
+|Config_in_TSTRB        |   in|    4|        axis|     Config_in_V_strb_V|       pointer|
+|Config_in_TLAST        |   in|    1|        axis|     Config_in_V_last_V|       pointer|
+|Config_in_TDEST        |   in|    2|        axis|     Config_in_V_dest_V|       pointer|
+|Config_in_TVALID       |   in|    1|        axis|     Config_in_V_dest_V|       pointer|
+|Config_in_TREADY       |  out|    1|        axis|     Config_in_V_dest_V|       pointer|
+|LU_stream_TDATA        |  out|   32|        axis|     LU_stream_V_data_V|       pointer|
+|LU_stream_TKEEP        |  out|    4|        axis|     LU_stream_V_keep_V|       pointer|
+|LU_stream_TSTRB        |  out|    4|        axis|     LU_stream_V_strb_V|       pointer|
+|LU_stream_TLAST        |  out|    1|        axis|     LU_stream_V_last_V|       pointer|
+|LU_stream_TDEST        |  out|    2|        axis|     LU_stream_V_dest_V|       pointer|
+|LU_stream_TVALID       |  out|    1|        axis|     LU_stream_V_dest_V|       pointer|
+|LU_stream_TREADY       |   in|    1|        axis|     LU_stream_V_dest_V|       pointer|
+|PS_AWARE_out_TDATA     |  out|   32|        axis|  PS_AWARE_out_V_data_V|       pointer|
+|PS_AWARE_out_TKEEP     |  out|    4|        axis|  PS_AWARE_out_V_keep_V|       pointer|
+|PS_AWARE_out_TSTRB     |  out|    4|        axis|  PS_AWARE_out_V_strb_V|       pointer|
+|PS_AWARE_out_TLAST     |  out|    1|        axis|  PS_AWARE_out_V_last_V|       pointer|
+|PS_AWARE_out_TDEST     |  out|    2|        axis|  PS_AWARE_out_V_dest_V|       pointer|
+|PS_AWARE_out_TVALID    |  out|    1|        axis|  PS_AWARE_out_V_dest_V|       pointer|
+|PS_AWARE_out_TREADY    |   in|    1|        axis|  PS_AWARE_out_V_dest_V|       pointer|
++-----------------------+-----+-----+------------+-----------------------+--------------+
+

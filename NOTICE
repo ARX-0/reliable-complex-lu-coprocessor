@@ -1,0 +1,9 @@
+Reliable Complex LU Coprocessor
+Copyright 2026 the authors (see CITATION.cff)
+
+This product is licensed under the Apache License, Version 2.0.
+
+The testbenches use Eigen (MPL-2.0) for double-precision reference results; Eigen is
+not distributed with this repository. The files under hls/tb/shims are minimal
+compatibility shims written for this project. The bare-metal driver builds against
+AMD/Xilinx embedded software headers and libraries that are not distributed here.

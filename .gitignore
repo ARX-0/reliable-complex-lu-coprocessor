@@ -1,0 +1,27 @@
+# Vivado / Vitis / HLS outputs
+*.runs/
+*.cache/
+*.gen/
+*.ip_user_files/
+*.sim/
+*.hw/
+.Xil/
+*.jou
+*.log
+*.str
+*.backup.*
+/hls_work/
+/vivado/
+/runs/
+build/
+build_cmake/
+comp/
+*.elf
+*.bit
+*.xsa
+*.dcp
+__pycache__/
+*.pyc
+reports/crash/
+!reports/**/*.log
+host_test
