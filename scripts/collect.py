@@ -64,5 +64,8 @@ for r in rows(rd(V + 'power_hier.rpt')):
     if len(r) >= 2 and r[0].startswith('lup_accel_0') and 'lup_accel_0_dyn_W' not in pw: pw['lup_accel_0_dyn_W'] = num(r[1])
     if len(r) >= 2 and r[0].startswith('processing_system7_0') and 'ps7_W' not in pw: pw['ps7_W'] = num(r[1])
 out['power'] = pw
+try: out['cosim'] = json.load(open(R + '/summary.json')).get('cosim', out.get('cosim'))
+except Exception: pass
+if out.get('cosim') is None: out.pop('cosim', None)
 json.dump(out, open(R + '/summary.json', 'w'), indent=2)
 print('W%s: HLS %s | impl lup %s | total %s | timing %s | power %s' % (W, out.get('hls'), util.get('lup_accel_0'), tot, out.get('timing'), pw))

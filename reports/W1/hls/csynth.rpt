@@ -1,0 +1,380 @@
+
+
+================================================================
+== Synthesis Summary Report of 'lup_accel'
+================================================================
++ General Information: 
+    * Date:           Wed Dec  2 22:47:00 2026
+    * Version:        2025.2 (Build 6295257 on Nov 14 2025)
+    * Project:        comp
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg400-1
+    
+
+* Performance & Resource Estimates: 
++----------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+----------+----------+-----------+-------------+-----+
+|                 Modules                | Issue|               | Iteration|         | Trip |          |       Latency       |      |          |          |           |             |     |
+|                 & Loops                | Type | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|    (ns)   | Slack|   BRAM   |    DSP   |     FF    |     LUT     | URAM|
++----------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+----------+----------+-----------+-------------+-----+
+|+ lup_accel*                            |     -|              -|         -|    15607|     -|  dataflow|    16177|  1.618e+05|  0.01|  64 (22%)|  27 (12%)|  7832 (7%)|  12582 (23%)|    -|
+| + read_config                          |     -|              -|         -|        1|     -|        no|        1|     10.000|  0.97|         -|         -|   10 (~0%)|    186 (~0%)|    -|
+| + load_and_lu                          |     -|              -|         -|    15606|     -|        no|    15606|  1.561e+05|  0.01|         -|   19 (8%)|  5920 (5%)|   8423 (15%)|    -|
+|  + load_and_lu_Pipeline_init_zero      |     -|              -|         -|        -|     -|       yes|       18|    180.000|  1.61|         -|         -|    7 (~0%)|     54 (~0%)|    -|
+|   o init_zero                          |     -|              -|         1|        1|    16|       yes|       16|    160.000|  7.30|         -|         -|          -|            -|    -|
+|  + load_and_lu_Pipeline_read_A_real    |     -|              -|         -|        -|     -|       yes|      258|  2.580e+03|  2.46|         -|         -|  132 (~0%)|    324 (~0%)|    -|
+|   o read_A_real                        |     -|              -|         2|        1|   256|       yes|      256|  2.560e+03|  7.30|         -|         -|          -|            -|    -|
+|  + load_and_lu_Pipeline_read_A_imag    |     -|              -|         -|        -|     -|       yes|      258|  2.580e+03|  2.46|         -|         -|  132 (~0%)|    324 (~0%)|    -|
+|   o read_A_imag                        |     -|              -|         2|        1|   256|       yes|      256|  2.560e+03|  7.30|         -|         -|          -|            -|    -|
+|  + load_and_lu_Pipeline_extract_LU     |     -|              -|         -|        -|     -|       yes|       18|    180.000|  2.34|         -|         -|   13 (~0%)|     65 (~0%)|    -|
+|   o extract_LU                         |     -|              -|         2|        1|    16|       yes|       16|    160.000|  7.30|         -|         -|          -|            -|    -|
+|  o process_cols                        |     -|              -|      1003|        -|    15|        no|    15045|  1.504e+05|  7.30|         -|         -|          -|            -|    -|
+|   o process_rows_folded                |     -|              -|        65|        -|    15|        no|      975|  9.750e+03|  7.30|         -|         -|          -|            -|    -|
+|    + load_and_lu_Pipeline_fold_slices  |     -|              -|         -|        -|     -|       yes|       47|    470.000|  0.04|         -|         -|  506 (~0%)|     852 (1%)|    -|
+|     o fold_slices                      |     -|              -|        16|        2|    16|       yes|       45|    450.000|  7.30|         -|         -|          -|            -|    -|
+| + store_lu                             |     -|              -|         -|      568|     -|        no|      568|  5.680e+03|  0.04|         -|    8 (3%)|  1568 (1%)|    3714 (6%)|    -|
+|  + store_lu_Pipeline_diag_scan         |     -|              -|         -|        -|     -|       yes|       44|    440.000|  0.04|         -|    5 (2%)|  815 (~0%)|    1447 (2%)|    -|
+|   o diag_scan                          |     -|              -|        11|        2|    17|       yes|       42|    420.000|  7.30|         -|         -|          -|            -|    -|
+|  + store_lu_Pipeline_store_LU_real     |     -|              -|         -|        -|     -|       yes|      258|  2.580e+03|  1.62|         -|         -|  103 (~0%)|    390 (~0%)|    -|
+|   o store_LU_real                      |     -|              -|         2|        1|   256|       yes|      256|  2.560e+03|  7.30|         -|         -|          -|            -|    -|
+|  + store_lu_Pipeline_store_LU_imag     |     -|              -|         -|        -|     -|       yes|      258|  2.580e+03|  1.62|         -|         -|  104 (~0%)|    429 (~0%)|    -|
+|   o store_LU_imag                      |     -|              -|         2|        1|   256|       yes|      256|  2.560e+03|  7.30|         -|         -|          -|            -|    -|
++----------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+----------+----------+-----------+-------------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++---------------+------------+---------------+
+| Interface     | Data Width | Address Width |
++---------------+------------+---------------+
+| s_axi_control | 32         | 4             |
++---------------+------------+---------------+
+
+* S_AXILITE Registers
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AXIS
++--------------+-----------+---------------+-------+-------+-------+-------+--------+-------+--------+
+| Interface    | Direction | Register Mode | TDATA | TDEST | TKEEP | TLAST | TREADY | TSTRB | TVALID |
++--------------+-----------+---------------+-------+-------+-------+-------+--------+-------+--------+
+| A_stream     | in        | both          | 32    | 2     | 4     | 1     | 1      | 4     | 1      |
+| Config_in    | in        | both          | 32    | 2     | 4     | 1     | 1      | 4     | 1      |
+| LU_stream    | out       | both          | 32    | 2     | 4     | 1     | 1      | 4     | 1      |
+| PS_AWARE_out | out       | both          | 32    | 2     | 4     | 1     | 1      | 4     | 1      |
++--------------+-----------+---------------+-------+-------+-------+-------+--------+-------+--------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++--------------+-----------+-----------------------------------------------------------------------------+
+| Argument     | Direction | Datatype                                                                    |
++--------------+-----------+-----------------------------------------------------------------------------+
+| A_stream     | in        | stream<hls::axis<ap_int<32>, 0UL, 0UL, 2UL, (unsigned char)'8', false>, 0>& |
+| Config_in    | in        | stream<hls::axis<ap_int<32>, 0UL, 0UL, 2UL, (unsigned char)'8', false>, 0>& |
+| LU_stream    | out       | stream<hls::axis<ap_int<32>, 0UL, 0UL, 2UL, (unsigned char)'8', false>, 0>& |
+| PS_AWARE_out | out       | stream<hls::axis<ap_int<32>, 0UL, 0UL, 2UL, (unsigned char)'8', false>, 0>& |
++--------------+-----------+-----------------------------------------------------------------------------+
+
+* SW-to-HW Mapping
++--------------+--------------+-----------+
+| Argument     | HW Interface | HW Type   |
++--------------+--------------+-----------+
+| A_stream     | A_stream     | interface |
+| Config_in    | Config_in    | interface |
+| LU_stream    | LU_stream    | interface |
+| PS_AWARE_out | PS_AWARE_out | interface |
++--------------+--------------+-----------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++--------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| Name                                       | DSP | Pragma | Variable      | Op        | Impl                     | Latency |
++--------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| + lup_accel                                | 27  |        |               |           |                          |         |
+|  + read_config                             | 0   |        |               |           |                          |         |
+|    icmp_ln73_fu_92_p2                      |     |        | icmp_ln73     | setlt     | auto                     | 0       |
+|    n_c_1_fu_98_p3                          |     |        | n_c_1         | select    | auto_sel                 | 0       |
+|    icmp_ln74_fu_110_p2                     |     |        | icmp_ln74     | setgt     | auto                     | 0       |
+|    n_c_2_fu_116_p3                         |     |        | n_c_2         | select    | auto_sel                 | 0       |
+|  + load_and_lu                             | 19  |        |               |           |                          |         |
+|    mul_32s_32s_32_2_1_U236                 | 3   |        | nn            | mul       | auto                     | 1       |
+|    add_ln143_fu_1558_p2                    |     |        | add_ln143     | add       | fabric                   | 0       |
+|    icmp_ln136_fu_1563_p2                   |     |        | icmp_ln136    | setgt     | auto                     | 0       |
+|    icmp_ln162_fu_1615_p2                   |     |        | icmp_ln162    | setlt     | auto                     | 0       |
+|    add_ln188_fu_1620_p2                    |     |        | add_ln188     | add       | fabric                   | 0       |
+|    fsub_32ns_32ns_32_5_full_dsp_1_U229     |     |        | pr_re_2       | ram       | auto                     | 1       |
+|    sparsemux_33_4_32_1_1_U237              |     |        | p_re          | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_32_1_1_U238              |     |        | p_im          | sparsemux | compactencoding_dontcare | 0       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U230      | 3   |        | mul_i1        | fmul      | maxdsp                   | 3       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U231      | 3   |        | mul1_i1       | fmul      | maxdsp                   | 3       |
+|    faddfsub_32ns_32ns_32_5_full_dsp_1_U228 | 2   |        | magsq         | fadd      | fulldsp                  | 4       |
+|    icmp_ln18_fu_1827_p2                    |     |        | icmp_ln18     | setne     | auto                     | 0       |
+|    icmp_ln18_1_fu_1833_p2                  |     |        | icmp_ln18_1   | seteq     | auto                     | 0       |
+|    or_ln18_fu_1843_p2                      |     |        | or_ln18       | or        | auto                     | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U235        |     |        | tmp_6         | fcmp      | auto                     | 1       |
+|    and_ln18_fu_1847_p2                     |     |        | and_ln18      | and       | auto                     | 0       |
+|    fdiv_32ns_32ns_32_16_no_dsp_1_U234      |     |        | div_i         | fdiv      | fabric                   | 15      |
+|    inv_fu_1852_p3                          |     |        | inv           | select    | auto_sel                 | 0       |
+|    icmp_ln188_fu_1864_p2                   |     |        | icmp_ln188    | setlt     | auto                     | 0       |
+|    sparsemux_33_4_32_1_1_U239              |     |        | a_re_assign   | sparsemux | compactencoding_dontcare | 0       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U230      | 3   |        | mul_i2        | fmul      | maxdsp                   | 3       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U231      | 3   |        | mul4_i1       | fmul      | maxdsp                   | 3       |
+|    sparsemux_33_4_32_1_1_U240              |     |        | a_im_assign   | sparsemux | compactencoding_dontcare | 0       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U232      | 3   |        | mul1_i2       | fmul      | maxdsp                   | 3       |
+|    faddfsub_32ns_32ns_32_5_full_dsp_1_U228 | 2   |        | add_i2        | fadd      | fulldsp                  | 4       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U230      | 3   |        | m_re          | fmul      | maxdsp                   | 3       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U233      | 3   |        | mul3_i1       | fmul      | maxdsp                   | 3       |
+|    fsub_32ns_32ns_32_5_full_dsp_1_U229     | 2   |        | sub_i1        | fsub      | fulldsp                  | 4       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U231      | 3   |        | m_im          | fmul      | maxdsp                   | 3       |
+|    add_ln188_1_fu_2433_p2                  |     |        | add_ln188_1   | add       | fabric                   | 0       |
+|    add_ln162_fu_1905_p2                    |     |        | add_ln162     | add       | fabric                   | 0       |
+|   + load_and_lu_Pipeline_init_zero         | 0   |        |               |           |                          |         |
+|     icmp_ln123_fu_552_p2                   |     |        | icmp_ln123    | seteq     | auto                     | 0       |
+|     add_ln123_fu_558_p2                    |     |        | add_ln123     | add       | fabric                   | 0       |
+|   + load_and_lu_Pipeline_read_A_real       | 0   |        |               |           |                          |         |
+|     icmp_ln136_fu_387_p2                   |     |        | icmp_ln136    | seteq     | auto                     | 0       |
+|     add_ln136_fu_392_p2                    |     |        | add_ln136     | add       | fabric                   | 0       |
+|     icmp_ln143_fu_434_p2                   |     |        | icmp_ln143    | seteq     | auto                     | 0       |
+|     r_5_fu_513_p2                          |     |        | r_5           | add       | fabric                   | 0       |
+|     c_6_fu_439_p2                          |     |        | c_6           | add       | fabric                   | 0       |
+|     c_7_fu_445_p3                          |     |        | c_7           | select    | auto_sel                 | 0       |
+|     r_6_fu_519_p3                          |     |        | r_6           | select    | auto_sel                 | 0       |
+|   + load_and_lu_Pipeline_read_A_imag       | 0   |        |               |           |                          |         |
+|     icmp_ln149_fu_387_p2                   |     |        | icmp_ln149    | seteq     | auto                     | 0       |
+|     add_ln149_fu_392_p2                    |     |        | add_ln149     | add       | fabric                   | 0       |
+|     icmp_ln156_fu_434_p2                   |     |        | icmp_ln156    | seteq     | auto                     | 0       |
+|     r_fu_513_p2                            |     |        | r             | add       | fabric                   | 0       |
+|     c_8_fu_439_p2                          |     |        | c_8           | add       | fabric                   | 0       |
+|     c_9_fu_445_p3                          |     |        | c_9           | select    | auto_sel                 | 0       |
+|     r_7_fu_519_p3                          |     |        | r_7           | select    | auto_sel                 | 0       |
+|   + load_and_lu_Pipeline_extract_LU        | 0   |        |               |           |                          |         |
+|     icmp_ln279_fu_1030_p2                  |     |        | icmp_ln279    | seteq     | auto                     | 0       |
+|     add_ln279_fu_1036_p2                   |     |        | add_ln279     | add       | fabric                   | 0       |
+|   + load_and_lu_Pipeline_fold_slices       | 0   |        |               |           |                          |         |
+|     icmp_ln204_fu_840_p2                   |     |        | icmp_ln204    | seteq     | auto                     | 0       |
+|     add_ln204_fu_846_p2                    |     |        | add_ln204     | add       | fabric                   | 0       |
+|     icmp_ln210_fu_860_p2                   |     |        | icmp_ln210    | setgt     | auto                     | 0       |
+|     sparsemux_31_4_32_1_1_U96              |     |        | p_re_assign_1 | sparsemux | compactencoding_dontcare | 0       |
+|     sparsemux_31_4_32_1_1_U97              |     |        | p_im_assign_1 | sparsemux | compactencoding_dontcare | 0       |
+|     sparsemux_31_4_32_1_1_U98              |     |        | tmp           | sparsemux | compactencoding_dontcare | 0       |
+|     sparsemux_31_4_32_1_1_U99              |     |        | tmp_3         | sparsemux | compactencoding_dontcare | 0       |
+|  + store_lu                                | 8   |        |               |           |                          |         |
+|    add_ln332_fu_417_p2                     |     |        | add_ln332     | add       | fabric                   | 0       |
+|    icmp_ln365_fu_462_p2                    |     |        | icmp_ln365    | setne     | auto                     | 0       |
+|    icmp_ln365_1_fu_468_p2                  |     |        | icmp_ln365_1  | seteq     | auto                     | 0       |
+|    or_ln365_fu_486_p2                      |     |        | or_ln365      | or        | auto                     | 0       |
+|    icmp_ln365_2_fu_474_p2                  |     |        | icmp_ln365_2  | setne     | auto                     | 0       |
+|    icmp_ln365_3_fu_480_p2                  |     |        | icmp_ln365_3  | seteq     | auto                     | 0       |
+|    or_ln365_1_fu_490_p2                    |     |        | or_ln365_1    | or        | auto                     | 0       |
+|    and_ln365_fu_494_p2                     |     |        | and_ln365     | and       | auto                     | 0       |
+|    fcmp_32ns_32ns_1_2_no_dsp_1_U383        |     |        | tmp_4         | fcmp      | auto                     | 1       |
+|    and_ln365_1_fu_500_p2                   |     |        | and_ln365_1   | and       | auto                     | 0       |
+|    mul_32s_32s_32_2_1_U384                 | 3   |        | nn            | mul       | auto                     | 1       |
+|    add_ln387_fu_510_p2                     |     |        | add_ln387     | add       | fabric                   | 0       |
+|    add_ln403_fu_548_p2                     |     |        | add_ln403     | add       | fabric                   | 0       |
+|   + store_lu_Pipeline_diag_scan            | 5   |        |               |           |                          |         |
+|     icmp_ln341_fu_646_p2                   |     |        | icmp_ln341    | seteq     | auto                     | 0       |
+|     add_ln332_1_fu_651_p2                  |     |        | add_ln332_1   | add       | fabric                   | 0       |
+|     icmp_ln335_fu_702_p2                   |     |        | icmp_ln335    | seteq     | auto                     | 0       |
+|     fmul_32ns_32ns_32_4_max_dsp_1_U294     | 3   |        | mul           | fmul      | maxdsp                   | 3       |
+|     fmul_32ns_32ns_32_4_max_dsp_1_U294     | 3   |        | mul3          | fmul      | maxdsp                   | 3       |
+|     fadd_32ns_32ns_32_5_full_dsp_1_U293    | 2   |        | mb            | fadd      | fulldsp                  | 4       |
+|     icmp_ln338_fu_897_p2                   |     |        | icmp_ln338    | setlt     | auto                     | 0       |
+|     mn_u_1_fu_903_p3                       |     |        | mn_u_1        | select    | auto_sel                 | 0       |
+|     icmp_ln339_fu_911_p2                   |     |        | icmp_ln339    | setgt     | auto                     | 0       |
+|     mx_u_3_fu_917_p3                       |     |        | mx_u_3        | select    | auto_sel                 | 0       |
+|     mn_u_2_fu_925_p3                       |     |        | mn_u_2        | select    | auto_sel                 | 0       |
+|     mx_u_2_fu_932_p3                       |     |        | mx_u_2        | select    | auto_sel                 | 0       |
+|     icmp_ln341_1_fu_708_p2                 |     |        | icmp_ln341_1  | setlt     | auto                     | 0       |
+|     sparsemux_33_4_32_1_1_U295             |     |        | pre_2         | sparsemux | compactencoding_dontcare | 0       |
+|     sparsemux_33_4_32_1_1_U296             |     |        | pim_2         | sparsemux | compactencoding_dontcare | 0       |
+|     pre_1_fu_865_p3                        |     |        | pre_1         | select    | auto_sel                 | 0       |
+|     pim_1_fu_871_p3                        |     |        | pim_1         | select    | auto_sel                 | 0       |
+|   + store_lu_Pipeline_store_LU_real        | 0   |        |               |           |                          |         |
+|     icmp_ln375_fu_407_p2                   |     |        | icmp_ln375    | setlt     | auto                     | 0       |
+|     add_ln375_fu_412_p2                    |     |        | add_ln375     | add       | fabric                   | 0       |
+|     sparsemux_33_4_32_1_1_U334             |     |        | tmp           | sparsemux | compactencoding_dontcare | 0       |
+|     icmp_ln387_fu_448_p2                   |     |        | icmp_ln387    | seteq     | auto                     | 0       |
+|     r_1_fu_453_p2                          |     |        | r_1           | add       | fabric                   | 0       |
+|     c_1_fu_459_p2                          |     |        | c_1           | add       | fabric                   | 0       |
+|     r_2_fu_465_p3                          |     |        | r_2           | select    | auto_sel                 | 0       |
+|     c_2_fu_473_p3                          |     |        | c_2           | select    | auto_sel                 | 0       |
+|   + store_lu_Pipeline_store_LU_imag        | 0   |        |               |           |                          |         |
+|     icmp_ln393_fu_412_p2                   |     |        | icmp_ln393    | setlt     | auto                     | 0       |
+|     i_2_fu_417_p2                          |     |        | i_2           | add       | fabric                   | 0       |
+|     sparsemux_33_4_32_1_1_U358             |     |        | tmp_1         | sparsemux | compactencoding_dontcare | 0       |
+|     icmp_ln403_fu_453_p2                   |     |        | icmp_ln403    | seteq     | auto                     | 0       |
+|     icmp_ln405_fu_458_p2                   |     |        | icmp_ln405    | seteq     | auto                     | 0       |
+|     r_3_fu_463_p2                          |     |        | r_3           | add       | fabric                   | 0       |
+|     c_3_fu_469_p2                          |     |        | c_3           | add       | fabric                   | 0       |
+|     r_4_fu_475_p3                          |     |        | r_4           | select    | auto_sel                 | 0       |
+|     c_4_fu_483_p3                          |     |        | c_4           | select    | auto_sel                 | 0       |
++--------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------+----------------+-----------+------+------+--------+--------------+------+---------+------------------+
+| Name              | Usage          | Type      | BRAM | URAM | Pragma | Variable     | Impl | Latency | Bitwidth, Depth, |
+|                   |                |           |      |      |        |              |      |         | Banks            |
++-------------------+----------------+-----------+------+------+--------+--------------+------+---------+------------------+
+| + lup_accel       |                |           | 64   | 0    |        |              |      |         |                  |
+|   control_s_axi_U | interface      | s_axilite |      |      |        |              |      |         |                  |
+|   n_to_load_U     | fifo channel   | stream    |      |      |        | n_to_load    | srl  | 0       | 32, 2, 1         |
+|   n_to_store_U    | fifo channel   | stream    |      |      |        | n_to_store   | srl  | 0       | 32, 2, 1         |
+|   eps_to_store_U  | fifo channel   | stream    |      |      |        | eps_to_store | srl  | 0       | 32, 2, 1         |
+|   LU_real_U       | ram_1p channel | pipo      | 1    |      |        | LU_real      | auto | 1       | 32, 16, 2        |
+|   LU_real_1_U     | ram_1p channel | pipo      | 1    |      |        | LU_real_1    | auto | 1       | 32, 16, 2        |
+|   LU_real_2_U     | ram_1p channel | pipo      | 1    |      |        | LU_real_2    | auto | 1       | 32, 16, 2        |
+|   LU_real_3_U     | ram_1p channel | pipo      | 1    |      |        | LU_real_3    | auto | 1       | 32, 16, 2        |
+|   LU_real_4_U     | ram_1p channel | pipo      | 1    |      |        | LU_real_4    | auto | 1       | 32, 16, 2        |
+|   LU_real_5_U     | ram_1p channel | pipo      | 1    |      |        | LU_real_5    | auto | 1       | 32, 16, 2        |
+|   LU_real_6_U     | ram_1p channel | pipo      | 1    |      |        | LU_real_6    | auto | 1       | 32, 16, 2        |
+|   LU_real_7_U     | ram_1p channel | pipo      | 1    |      |        | LU_real_7    | auto | 1       | 32, 16, 2        |
+|   LU_real_8_U     | ram_1p channel | pipo      | 1    |      |        | LU_real_8    | auto | 1       | 32, 16, 2        |
+|   LU_real_9_U     | ram_1p channel | pipo      | 1    |      |        | LU_real_9    | auto | 1       | 32, 16, 2        |
+|   LU_real_10_U    | ram_1p channel | pipo      | 1    |      |        | LU_real_10   | auto | 1       | 32, 16, 2        |
+|   LU_real_11_U    | ram_1p channel | pipo      | 1    |      |        | LU_real_11   | auto | 1       | 32, 16, 2        |
+|   LU_real_12_U    | ram_1p channel | pipo      | 1    |      |        | LU_real_12   | auto | 1       | 32, 16, 2        |
+|   LU_real_13_U    | ram_1p channel | pipo      | 1    |      |        | LU_real_13   | auto | 1       | 32, 16, 2        |
+|   LU_real_14_U    | ram_1p channel | pipo      | 1    |      |        | LU_real_14   | auto | 1       | 32, 16, 2        |
+|   LU_real_15_U    | ram_1p channel | pipo      | 1    |      |        | LU_real_15   | auto | 1       | 32, 16, 2        |
+|   LU_imag_U       | ram_1p channel | pipo      | 1    |      |        | LU_imag      | auto | 1       | 32, 16, 2        |
+|   LU_imag_1_U     | ram_1p channel | pipo      | 1    |      |        | LU_imag_1    | auto | 1       | 32, 16, 2        |
+|   LU_imag_2_U     | ram_1p channel | pipo      | 1    |      |        | LU_imag_2    | auto | 1       | 32, 16, 2        |
+|   LU_imag_3_U     | ram_1p channel | pipo      | 1    |      |        | LU_imag_3    | auto | 1       | 32, 16, 2        |
+|   LU_imag_4_U     | ram_1p channel | pipo      | 1    |      |        | LU_imag_4    | auto | 1       | 32, 16, 2        |
+|   LU_imag_5_U     | ram_1p channel | pipo      | 1    |      |        | LU_imag_5    | auto | 1       | 32, 16, 2        |
+|   LU_imag_6_U     | ram_1p channel | pipo      | 1    |      |        | LU_imag_6    | auto | 1       | 32, 16, 2        |
+|   LU_imag_7_U     | ram_1p channel | pipo      | 1    |      |        | LU_imag_7    | auto | 1       | 32, 16, 2        |
+|   LU_imag_8_U     | ram_1p channel | pipo      | 1    |      |        | LU_imag_8    | auto | 1       | 32, 16, 2        |
+|   LU_imag_9_U     | ram_1p channel | pipo      | 1    |      |        | LU_imag_9    | auto | 1       | 32, 16, 2        |
+|   LU_imag_10_U    | ram_1p channel | pipo      | 1    |      |        | LU_imag_10   | auto | 1       | 32, 16, 2        |
+|   LU_imag_11_U    | ram_1p channel | pipo      | 1    |      |        | LU_imag_11   | auto | 1       | 32, 16, 2        |
+|   LU_imag_12_U    | ram_1p channel | pipo      | 1    |      |        | LU_imag_12   | auto | 1       | 32, 16, 2        |
+|   LU_imag_13_U    | ram_1p channel | pipo      | 1    |      |        | LU_imag_13   | auto | 1       | 32, 16, 2        |
+|   LU_imag_14_U    | ram_1p channel | pipo      | 1    |      |        | LU_imag_14   | auto | 1       | 32, 16, 2        |
+|   LU_imag_15_U    | ram_1p channel | pipo      | 1    |      |        | LU_imag_15   | auto | 1       | 32, 16, 2        |
+|  + load_and_lu    |                |           | 0    | 0    |        |              |      |         |                  |
+|    A_re_U         | ram_1p array   |           |      |      |        | A_re         | auto | 1       | 32, 16, 1        |
+|    A_re_1_U       | ram_1p array   |           |      |      |        | A_re_1       | auto | 1       | 32, 16, 1        |
+|    A_re_2_U       | ram_1p array   |           |      |      |        | A_re_2       | auto | 1       | 32, 16, 1        |
+|    A_re_3_U       | ram_1p array   |           |      |      |        | A_re_3       | auto | 1       | 32, 16, 1        |
+|    A_re_4_U       | ram_1p array   |           |      |      |        | A_re_4       | auto | 1       | 32, 16, 1        |
+|    A_re_5_U       | ram_1p array   |           |      |      |        | A_re_5       | auto | 1       | 32, 16, 1        |
+|    A_re_6_U       | ram_1p array   |           |      |      |        | A_re_6       | auto | 1       | 32, 16, 1        |
+|    A_re_7_U       | ram_1p array   |           |      |      |        | A_re_7       | auto | 1       | 32, 16, 1        |
+|    A_re_8_U       | ram_1p array   |           |      |      |        | A_re_8       | auto | 1       | 32, 16, 1        |
+|    A_re_9_U       | ram_1p array   |           |      |      |        | A_re_9       | auto | 1       | 32, 16, 1        |
+|    A_re_10_U      | ram_1p array   |           |      |      |        | A_re_10      | auto | 1       | 32, 16, 1        |
+|    A_re_11_U      | ram_1p array   |           |      |      |        | A_re_11      | auto | 1       | 32, 16, 1        |
+|    A_re_12_U      | ram_1p array   |           |      |      |        | A_re_12      | auto | 1       | 32, 16, 1        |
+|    A_re_13_U      | ram_1p array   |           |      |      |        | A_re_13      | auto | 1       | 32, 16, 1        |
+|    A_re_14_U      | ram_1p array   |           |      |      |        | A_re_14      | auto | 1       | 32, 16, 1        |
+|    A_re_15_U      | ram_1p array   |           |      |      |        | A_re_15      | auto | 1       | 32, 16, 1        |
+|    A_im_U         | ram_1p array   |           |      |      |        | A_im         | auto | 1       | 32, 16, 1        |
+|    A_im_1_U       | ram_1p array   |           |      |      |        | A_im_1       | auto | 1       | 32, 16, 1        |
+|    A_im_2_U       | ram_1p array   |           |      |      |        | A_im_2       | auto | 1       | 32, 16, 1        |
+|    A_im_3_U       | ram_1p array   |           |      |      |        | A_im_3       | auto | 1       | 32, 16, 1        |
+|    A_im_4_U       | ram_1p array   |           |      |      |        | A_im_4       | auto | 1       | 32, 16, 1        |
+|    A_im_5_U       | ram_1p array   |           |      |      |        | A_im_5       | auto | 1       | 32, 16, 1        |
+|    A_im_6_U       | ram_1p array   |           |      |      |        | A_im_6       | auto | 1       | 32, 16, 1        |
+|    A_im_7_U       | ram_1p array   |           |      |      |        | A_im_7       | auto | 1       | 32, 16, 1        |
+|    A_im_8_U       | ram_1p array   |           |      |      |        | A_im_8       | auto | 1       | 32, 16, 1        |
+|    A_im_9_U       | ram_1p array   |           |      |      |        | A_im_9       | auto | 1       | 32, 16, 1        |
+|    A_im_10_U      | ram_1p array   |           |      |      |        | A_im_10      | auto | 1       | 32, 16, 1        |
+|    A_im_11_U      | ram_1p array   |           |      |      |        | A_im_11      | auto | 1       | 32, 16, 1        |
+|    A_im_12_U      | ram_1p array   |           |      |      |        | A_im_12      | auto | 1       | 32, 16, 1        |
+|    A_im_13_U      | ram_1p array   |           |      |      |        | A_im_13      | auto | 1       | 32, 16, 1        |
+|    A_im_14_U      | ram_1p array   |           |      |      |        | A_im_14      | auto | 1       | 32, 16, 1        |
+|    A_im_15_U      | ram_1p array   |           |      |      |        | A_im_15      | auto | 1       | 32, 16, 1        |
++-------------------+----------------+-----------+------+------+--------+--------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Inferred Pragmas
++--------------+---------+---------------------------------------------------------------------------------------------------+------------------------------------+
+| Type         | Options | Location                                                                                          | Inferred From                      |
++--------------+---------+---------------------------------------------------------------------------------------------------+------------------------------------+
+| LOOP_FLATTEN | off     | loop process_rows_folded (src/lup_accel_fns.cpp:188:9) in load_and_lu (src/lup_accel_fns.cpp:188) | pipeline src/lup_accel_fns.cpp:205 |
++--------------+---------+---------------------------------------------------------------------------------------------------+------------------------------------+
+
+* Valid Pragma Syntax
++-----------------+--------------------------------------+-------------------------------------------------------+
+| Type            | Options                              | Location                                              |
++-----------------+--------------------------------------+-------------------------------------------------------+
+| INLINE          |                                      | in pivot_pe_complex (src/lup_accel_fns.cpp:13)        |
+| INLINE          |                                      | in diagonal_pe_complex (src/lup_accel_fns.cpp:35)     |
+| INLINE          |                                      | in off_diagonal_pe_complex (src/lup_accel_fns.cpp:46) |
+| INLINE          | off                                  | in read_config (src/lup_accel_fns.cpp:67)             |
+| INLINE          | off                                  | in load_and_lu (src/lup_accel_fns.cpp:110)            |
+| ARRAY_PARTITION | variable=A_re complete dim=2         | in load_and_lu (src/lup_accel_fns.cpp:116)            |
+| ARRAY_PARTITION | variable=A_im complete dim=2         | in load_and_lu (src/lup_accel_fns.cpp:117)            |
+| PIPELINE        | ii=1                                 | in load_and_lu (src/lup_accel_fns.cpp:124)            |
+| UNROLL          |                                      | in load_and_lu (src/lup_accel_fns.cpp:127)            |
+| LOOP_TRIPCOUNT  | min=1 max=256                        | in load_and_lu (src/lup_accel_fns.cpp:137)            |
+| PIPELINE        | ii=1                                 | in load_and_lu (src/lup_accel_fns.cpp:138)            |
+| LOOP_TRIPCOUNT  | min=1 max=256                        | in load_and_lu (src/lup_accel_fns.cpp:150)            |
+| PIPELINE        | ii=1                                 | in load_and_lu (src/lup_accel_fns.cpp:151)            |
+| LOOP_TRIPCOUNT  | min=1 max=15                         | in load_and_lu (src/lup_accel_fns.cpp:163)            |
+| LOOP_FLATTEN    | off                                  | in load_and_lu (src/lup_accel_fns.cpp:164)            |
+| ARRAY_PARTITION | variable=pr_re complete dim=1        | in load_and_lu (src/lup_accel_fns.cpp:174)            |
+| ARRAY_PARTITION | variable=pr_im complete dim=1        | in load_and_lu (src/lup_accel_fns.cpp:175)            |
+| UNROLL          |                                      | in load_and_lu (src/lup_accel_fns.cpp:178)            |
+| LOOP_TRIPCOUNT  | min=1 max=15                         | in load_and_lu (src/lup_accel_fns.cpp:189)            |
+| ARRAY_PARTITION | variable=row_re complete dim=1       | in load_and_lu (src/lup_accel_fns.cpp:191)            |
+| ARRAY_PARTITION | variable=row_im complete dim=1       | in load_and_lu (src/lup_accel_fns.cpp:192)            |
+| UNROLL          |                                      | in load_and_lu (src/lup_accel_fns.cpp:195)            |
+| PIPELINE        | ii=2                                 | in load_and_lu (src/lup_accel_fns.cpp:205)            |
+| UNROLL          |                                      | in load_and_lu (src/lup_accel_fns.cpp:208)            |
+| UNROLL          |                                      | in load_and_lu (src/lup_accel_fns.cpp:218)            |
+| PIPELINE        | ii=1                                 | in load_and_lu (src/lup_accel_fns.cpp:280)            |
+| UNROLL          |                                      | in load_and_lu (src/lup_accel_fns.cpp:283)            |
+| INLINE          | off                                  | in store_lu (src/lup_accel_fns.cpp:309)               |
+| LOOP_TRIPCOUNT  | min=2 max=17                         | in store_lu (src/lup_accel_fns.cpp:333)               |
+| PIPELINE        | ii=2                                 | in store_lu (src/lup_accel_fns.cpp:334)               |
+| LOOP_TRIPCOUNT  | min=1 max=256                        | in store_lu (src/lup_accel_fns.cpp:376)               |
+| PIPELINE        | ii=1                                 | in store_lu (src/lup_accel_fns.cpp:377)               |
+| LOOP_TRIPCOUNT  | min=1 max=256                        | in store_lu (src/lup_accel_fns.cpp:394)               |
+| PIPELINE        | ii=1                                 | in store_lu (src/lup_accel_fns.cpp:395)               |
+| INTERFACE       | axis port=A_stream                   | in lup_accel (src/lup_accel_main.cpp:23)              |
+| INTERFACE       | axis port=Config_in                  | in lup_accel (src/lup_accel_main.cpp:24)              |
+| INTERFACE       | axis port=LU_stream                  | in lup_accel (src/lup_accel_main.cpp:25)              |
+| INTERFACE       | axis port=PS_AWARE_out               | in lup_accel (src/lup_accel_main.cpp:26)              |
+| INTERFACE       | s_axilite port=return bundle=control | in lup_accel (src/lup_accel_main.cpp:27)              |
+| ARRAY_PARTITION | variable=LU_real complete dim=2      | in lup_accel (src/lup_accel_main.cpp:31)              |
+| ARRAY_PARTITION | variable=LU_imag complete dim=2      | in lup_accel (src/lup_accel_main.cpp:32)              |
+| STREAM          | variable=n_to_load depth=2           | in lup_accel (src/lup_accel_main.cpp:37)              |
+| STREAM          | variable=n_to_store depth=2          | in lup_accel (src/lup_accel_main.cpp:38)              |
+| STREAM          | variable=eps_to_store depth=2        | in lup_accel (src/lup_accel_main.cpp:39)              |
+| DATAFLOW        |                                      | in lup_accel (src/lup_accel_main.cpp:41)              |
++-----------------+--------------------------------------+-------------------------------------------------------+
+
+

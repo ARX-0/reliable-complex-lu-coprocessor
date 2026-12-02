@@ -1,0 +1,66 @@
+{
+ "W": 4,
+ "hls": {
+  "DSP": "51",
+  "LUT": "16791",
+  "FF": "10722",
+  "BRAM_18K": "64",
+  "clk_est_ns": "7.290",
+  "lat_min": "127",
+  "lat_max": "10777"
+ },
+ "util": {
+  "top": {
+   "LUT": 19341.0,
+   "FF": 23388.0,
+   "DSP": 51.0,
+   "RAMB36": 4.0,
+   "RAMB18": 32.0,
+   "BRAM18_eq": 40.0
+  },
+  "lup_accel_0": {
+   "LUT": 10212.0,
+   "FF": 9812.0,
+   "DSP": 51.0,
+   "RAMB36": 0,
+   "RAMB18": 32.0,
+   "BRAM18_eq": 32.0
+  }
+ },
+ "util_total": {
+  "LUT": 19341.0,
+  "FF": 23388.0,
+  "BRAM_tiles": 20.0,
+  "RAMB36": 4.0,
+  "RAMB18": 32.0,
+  "DSP": 51.0
+ },
+ "timing": {
+  "WNS": 0.902,
+  "TNS": 0.0,
+  "WHS": 0.019,
+  "THS": 0.0
+ },
+ "power": {
+  "total_W": 1.666,
+  "dynamic_W": 1.523,
+  "static_W": 0.143,
+  "lup_accel_0_dyn_W": 0.179,
+  "ps7_W": 1.265
+ },
+ "cosim": {
+  "rpt": "lup_accel_cosim.rpt",
+  "status": "PASS",
+  "rtl": "Verilog",
+  "latency": {
+   "min": "457",
+   "avg": "2078",
+   "max": "6223"
+  },
+  "interval": {
+   "min": "461",
+   "avg": "1046",
+   "max": "1631"
+  }
+ }
+}

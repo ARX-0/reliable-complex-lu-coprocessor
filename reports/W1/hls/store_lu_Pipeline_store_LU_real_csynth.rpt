@@ -1,0 +1,211 @@
+
+
+================================================================
+== Vitis HLS Report for 'store_lu_Pipeline_store_LU_real'
+================================================================
+* Date:           Wed Dec  2 22:46:59 2026
+
+* Version:        2025.2 (Build 6295257 on Nov 14 2025)
+* Project:        comp
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  5.676 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute)  |  Interval |      Pipeline     |
+    |   min   |   max   |    min    |    max   | min | max |        Type       |
+    +---------+---------+-----------+----------+-----+-----+-------------------+
+    |        3|      258|  30.000 ns|  2.580 us|    0|    0|  loop pipeline stp|
+    +---------+---------+-----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-----------------+---------+---------+----------+-----------+-----------+---------+----------+
+        |                 |  Latency (cycles) | Iteration|  Initiation Interval  |   Trip  |          |
+        |    Loop Name    |   min   |   max   |  Latency |  achieved |   target  |  Count  | Pipelined|
+        +-----------------+---------+---------+----------+-----------+-----------+---------+----------+
+        |- store_LU_real  |        1|      256|         2|          1|          1|  1 ~ 256|       yes|
+        +-----------------+---------+---------+----------+-----------+-----------+---------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    262|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       0|     65|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     63|    -|
+|Register         |        -|    -|     103|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|     103|    390|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |          Instance          |         Module        | BRAM_18K| DSP| FF| LUT| URAM|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |sparsemux_33_4_32_1_1_U334  |sparsemux_33_4_32_1_1  |        0|   0|  0|  65|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |Total                       |                       |        0|   0|  0|  65|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------------+----------+----+---+----+------------+------------+
+    |       Variable Name       | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------------+----------+----+---+----+------------+------------+
+    |add_ln375_fu_412_p2        |         +|   0|  0|  38|          31|           1|
+    |c_1_fu_459_p2              |         +|   0|  0|  39|          32|           1|
+    |r_1_fu_453_p2              |         +|   0|  0|  39|          32|           1|
+    |ap_block_pp0_stage0_01001  |       and|   0|  0|   2|           1|           1|
+    |icmp_ln375_fu_407_p2       |      icmp|   0|  0|  39|          32|          32|
+    |icmp_ln387_fu_448_p2       |      icmp|   0|  0|  39|          32|          32|
+    |c_2_fu_473_p3              |    select|   0|  0|  32|           1|           1|
+    |r_2_fu_465_p3              |    select|   0|  0|  32|           1|          32|
+    |ap_enable_pp0              |       xor|   0|  0|   2|           1|           2|
+    +---------------------------+----------+----+---+----+------------+------------+
+    |Total                      |          |   0|  0| 262|         163|         103|
+    +---------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |LU_stream_TDATA_blk_n    |   9|          2|    1|          2|
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter2  |   9|          2|    1|          2|
+    |c_fu_134                 |   9|          2|   32|         64|
+    |i_fu_138                 |   9|          2|   31|         62|
+    |r_fu_130                 |   9|          2|   32|         64|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  63|         14|   99|        198|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+----+----+-----+-----------+
+    |           Name          | FF | LUT| Bits| Const Bits|
+    +-------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                |   1|   0|    1|          0|
+    |ap_done_reg              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2  |   1|   0|    1|          0|
+    |c_fu_134                 |  32|   0|   32|          0|
+    |i_fu_138                 |  31|   0|   31|          0|
+    |r_fu_130                 |  32|   0|   32|          0|
+    |trunc_ln375_reg_606      |   4|   0|    4|          0|
+    +-------------------------+----+----+-----+-----------+
+    |Total                    | 103|   0|  103|          0|
+    +-------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++---------------------+-----+-----+------------+---------------------------------+--------------+
+|      RTL Ports      | Dir | Bits|  Protocol  |          Source Object          |    C Type    |
++---------------------+-----+-----+------------+---------------------------------+--------------+
+|ap_clk               |   in|    1|  ap_ctrl_hs|  store_lu_Pipeline_store_LU_real|  return value|
+|ap_rst               |   in|    1|  ap_ctrl_hs|  store_lu_Pipeline_store_LU_real|  return value|
+|ap_start             |   in|    1|  ap_ctrl_hs|  store_lu_Pipeline_store_LU_real|  return value|
+|ap_done              |  out|    1|  ap_ctrl_hs|  store_lu_Pipeline_store_LU_real|  return value|
+|ap_idle              |  out|    1|  ap_ctrl_hs|  store_lu_Pipeline_store_LU_real|  return value|
+|ap_ready             |  out|    1|  ap_ctrl_hs|  store_lu_Pipeline_store_LU_real|  return value|
+|LU_stream_TREADY     |   in|    1|        axis|               LU_stream_V_data_V|       pointer|
+|LU_stream_TDATA      |  out|   32|        axis|               LU_stream_V_data_V|       pointer|
+|nn                   |   in|   32|     ap_none|                               nn|        scalar|
+|LU_real_0_address0   |  out|    4|   ap_memory|                        LU_real_0|         array|
+|LU_real_0_ce0        |  out|    1|   ap_memory|                        LU_real_0|         array|
+|LU_real_0_q0         |   in|   32|   ap_memory|                        LU_real_0|         array|
+|LU_real_1_address0   |  out|    4|   ap_memory|                        LU_real_1|         array|
+|LU_real_1_ce0        |  out|    1|   ap_memory|                        LU_real_1|         array|
+|LU_real_1_q0         |   in|   32|   ap_memory|                        LU_real_1|         array|
+|LU_real_2_address0   |  out|    4|   ap_memory|                        LU_real_2|         array|
+|LU_real_2_ce0        |  out|    1|   ap_memory|                        LU_real_2|         array|
+|LU_real_2_q0         |   in|   32|   ap_memory|                        LU_real_2|         array|
+|LU_real_3_address0   |  out|    4|   ap_memory|                        LU_real_3|         array|
+|LU_real_3_ce0        |  out|    1|   ap_memory|                        LU_real_3|         array|
+|LU_real_3_q0         |   in|   32|   ap_memory|                        LU_real_3|         array|
+|LU_real_4_address0   |  out|    4|   ap_memory|                        LU_real_4|         array|
+|LU_real_4_ce0        |  out|    1|   ap_memory|                        LU_real_4|         array|
+|LU_real_4_q0         |   in|   32|   ap_memory|                        LU_real_4|         array|
+|LU_real_5_address0   |  out|    4|   ap_memory|                        LU_real_5|         array|
+|LU_real_5_ce0        |  out|    1|   ap_memory|                        LU_real_5|         array|
+|LU_real_5_q0         |   in|   32|   ap_memory|                        LU_real_5|         array|
+|LU_real_6_address0   |  out|    4|   ap_memory|                        LU_real_6|         array|
+|LU_real_6_ce0        |  out|    1|   ap_memory|                        LU_real_6|         array|
+|LU_real_6_q0         |   in|   32|   ap_memory|                        LU_real_6|         array|
+|LU_real_7_address0   |  out|    4|   ap_memory|                        LU_real_7|         array|
+|LU_real_7_ce0        |  out|    1|   ap_memory|                        LU_real_7|         array|
+|LU_real_7_q0         |   in|   32|   ap_memory|                        LU_real_7|         array|
+|LU_real_8_address0   |  out|    4|   ap_memory|                        LU_real_8|         array|
+|LU_real_8_ce0        |  out|    1|   ap_memory|                        LU_real_8|         array|
+|LU_real_8_q0         |   in|   32|   ap_memory|                        LU_real_8|         array|
+|LU_real_9_address0   |  out|    4|   ap_memory|                        LU_real_9|         array|
+|LU_real_9_ce0        |  out|    1|   ap_memory|                        LU_real_9|         array|
+|LU_real_9_q0         |   in|   32|   ap_memory|                        LU_real_9|         array|
+|LU_real_10_address0  |  out|    4|   ap_memory|                       LU_real_10|         array|
+|LU_real_10_ce0       |  out|    1|   ap_memory|                       LU_real_10|         array|
+|LU_real_10_q0        |   in|   32|   ap_memory|                       LU_real_10|         array|
+|LU_real_11_address0  |  out|    4|   ap_memory|                       LU_real_11|         array|
+|LU_real_11_ce0       |  out|    1|   ap_memory|                       LU_real_11|         array|
+|LU_real_11_q0        |   in|   32|   ap_memory|                       LU_real_11|         array|
+|LU_real_12_address0  |  out|    4|   ap_memory|                       LU_real_12|         array|
+|LU_real_12_ce0       |  out|    1|   ap_memory|                       LU_real_12|         array|
+|LU_real_12_q0        |   in|   32|   ap_memory|                       LU_real_12|         array|
+|LU_real_13_address0  |  out|    4|   ap_memory|                       LU_real_13|         array|
+|LU_real_13_ce0       |  out|    1|   ap_memory|                       LU_real_13|         array|
+|LU_real_13_q0        |   in|   32|   ap_memory|                       LU_real_13|         array|
+|LU_real_14_address0  |  out|    4|   ap_memory|                       LU_real_14|         array|
+|LU_real_14_ce0       |  out|    1|   ap_memory|                       LU_real_14|         array|
+|LU_real_14_q0        |   in|   32|   ap_memory|                       LU_real_14|         array|
+|LU_real_15_address0  |  out|    4|   ap_memory|                       LU_real_15|         array|
+|LU_real_15_ce0       |  out|    1|   ap_memory|                       LU_real_15|         array|
+|LU_real_15_q0        |   in|   32|   ap_memory|                       LU_real_15|         array|
+|LU_stream_TVALID     |  out|    1|        axis|               LU_stream_V_dest_V|       pointer|
+|LU_stream_TDEST      |  out|    2|        axis|               LU_stream_V_dest_V|       pointer|
+|LU_stream_TKEEP      |  out|    4|        axis|               LU_stream_V_keep_V|       pointer|
+|LU_stream_TSTRB      |  out|    4|        axis|               LU_stream_V_strb_V|       pointer|
+|LU_stream_TLAST      |  out|    1|        axis|               LU_stream_V_last_V|       pointer|
+|add_ln387            |   in|   32|     ap_none|                        add_ln387|        scalar|
++---------------------+-----+-----+------------+---------------------------------+--------------+
+

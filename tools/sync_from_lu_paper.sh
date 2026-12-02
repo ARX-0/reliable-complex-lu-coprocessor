@@ -54,3 +54,12 @@ for d in "$HW"/reports/W*; do
 done
 if [ -d "$HW/reports/csim" ]; then mkdir -p "$REPO/reports/csim"; cp "$HW"/reports/csim/*.log "$REPO/reports/csim/" 2>/dev/null || true; fi
 echo "sync done"
+
+# --- sanitize tool reports: no absolute paths, user or host names in published files ---
+find "$REPO/reports" -type f \( -name '*.rpt' -o -name '*.json' -o -name '*.log' -o -name '*.xml' \) -print0 |
+  xargs -0 -r sed -i -E \
+    -e "s#${HW%/}#<hw>#g" \
+    -e "s#$HOME#<home>#g" \
+    -e 's#(Host[[:space:]]*:[[:space:]]*).*#\1<redacted>#' \
+    -e 's#arx0-[A-Za-z0-9_-]+#<host>#g'
+echo "sanitized reports"

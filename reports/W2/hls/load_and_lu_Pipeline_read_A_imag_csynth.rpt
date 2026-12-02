@@ -1,0 +1,222 @@
+
+
+================================================================
+== Vitis HLS Report for 'load_and_lu_Pipeline_read_A_imag'
+================================================================
+* Date:           Wed Dec  2 22:55:42 2026
+
+* Version:        2025.2 (Build 6295257 on Nov 14 2025)
+* Project:        comp
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  4.838 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute)  |  Interval |      Pipeline     |
+    |   min   |   max   |    min    |    max   | min | max |        Type       |
+    +---------+---------+-----------+----------+-----+-----+-------------------+
+    |        3|      258|  30.000 ns|  2.580 us|    0|    0|  loop pipeline stp|
+    +---------+---------+-----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +---------------+---------+---------+----------+-----------+-----------+---------+----------+
+        |               |  Latency (cycles) | Iteration|  Initiation Interval  |   Trip  |          |
+        |   Loop Name   |   min   |   max   |  Latency |  achieved |   target  |  Count  | Pipelined|
+        +---------------+---------+---------+----------+-----------+-----------+---------+----------+
+        |- read_A_imag  |        1|      256|         2|          1|          1|  1 ~ 256|       yes|
+        +---------------+---------+---------+----------+-----------+-----------+---------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    261|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       -|      -|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     63|    -|
+|Register         |        -|    -|     132|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|     132|    324|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------------+----------+----+---+----+------------+------------+
+    |       Variable Name       | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------------+----------+----+---+----+------------+------------+
+    |add_ln149_fu_392_p2        |         +|   0|  0|  38|          31|           1|
+    |c_8_fu_439_p2              |         +|   0|  0|  39|          32|           1|
+    |r_fu_513_p2                |         +|   0|  0|  39|          32|           1|
+    |ap_block_pp0_stage0_11001  |       and|   0|  0|   2|           1|           1|
+    |icmp_ln149_fu_387_p2       |      icmp|   0|  0|  38|          31|          31|
+    |icmp_ln156_fu_434_p2       |      icmp|   0|  0|  39|          32|          32|
+    |c_9_fu_445_p3              |    select|   0|  0|  32|           1|           1|
+    |r_7_fu_519_p3              |    select|   0|  0|  32|           1|          32|
+    |ap_enable_pp0              |       xor|   0|  0|   2|           1|           2|
+    +---------------------------+----------+----+---+----+------------+------------+
+    |Total                      |          |   0|  0| 261|         162|         102|
+    +---------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |A_stream_TDATA_blk_n     |   9|          2|    1|          2|
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter2  |   9|          2|    1|          2|
+    |c_6_fu_124               |   9|          2|   32|         64|
+    |i_5_fu_120               |   9|          2|   31|         62|
+    |r_6_fu_128               |   9|          2|   32|         64|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  63|         14|   99|        198|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+----+----+-----+-----------+
+    |           Name          | FF | LUT| Bits| Const Bits|
+    +-------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                |   1|   0|    1|          0|
+    |ap_done_reg              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2  |   1|   0|    1|          0|
+    |c_6_fu_124               |  32|   0|   32|          0|
+    |c_reg_563                |  32|   0|   32|          0|
+    |i_5_fu_120               |  31|   0|   31|          0|
+    |icmp_ln156_reg_570       |   1|   0|    1|          0|
+    |r_6_fu_128               |  32|   0|   32|          0|
+    +-------------------------+----+----+-----+-----------+
+    |Total                    | 132|   0|  132|          0|
+    +-------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------+-----+-----+------------+----------------------------------+--------------+
+|     RTL Ports    | Dir | Bits|  Protocol  |           Source Object          |    C Type    |
++------------------+-----+-----+------------+----------------------------------+--------------+
+|ap_clk            |   in|    1|  ap_ctrl_hs|  load_and_lu_Pipeline_read_A_imag|  return value|
+|ap_rst            |   in|    1|  ap_ctrl_hs|  load_and_lu_Pipeline_read_A_imag|  return value|
+|ap_start          |   in|    1|  ap_ctrl_hs|  load_and_lu_Pipeline_read_A_imag|  return value|
+|ap_done           |  out|    1|  ap_ctrl_hs|  load_and_lu_Pipeline_read_A_imag|  return value|
+|ap_idle           |  out|    1|  ap_ctrl_hs|  load_and_lu_Pipeline_read_A_imag|  return value|
+|ap_ready          |  out|    1|  ap_ctrl_hs|  load_and_lu_Pipeline_read_A_imag|  return value|
+|A_stream_TVALID   |   in|    1|        axis|                 A_stream_V_data_V|       pointer|
+|A_stream_TDATA    |   in|   32|        axis|                 A_stream_V_data_V|       pointer|
+|nn                |   in|   31|     ap_none|                                nn|        scalar|
+|add_ln143         |   in|   32|     ap_none|                         add_ln143|        scalar|
+|A_im_15_address0  |  out|    4|   ap_memory|                           A_im_15|         array|
+|A_im_15_ce0       |  out|    1|   ap_memory|                           A_im_15|         array|
+|A_im_15_we0       |  out|    1|   ap_memory|                           A_im_15|         array|
+|A_im_15_d0        |  out|   32|   ap_memory|                           A_im_15|         array|
+|A_im_14_address0  |  out|    4|   ap_memory|                           A_im_14|         array|
+|A_im_14_ce0       |  out|    1|   ap_memory|                           A_im_14|         array|
+|A_im_14_we0       |  out|    1|   ap_memory|                           A_im_14|         array|
+|A_im_14_d0        |  out|   32|   ap_memory|                           A_im_14|         array|
+|A_im_13_address0  |  out|    4|   ap_memory|                           A_im_13|         array|
+|A_im_13_ce0       |  out|    1|   ap_memory|                           A_im_13|         array|
+|A_im_13_we0       |  out|    1|   ap_memory|                           A_im_13|         array|
+|A_im_13_d0        |  out|   32|   ap_memory|                           A_im_13|         array|
+|A_im_12_address0  |  out|    4|   ap_memory|                           A_im_12|         array|
+|A_im_12_ce0       |  out|    1|   ap_memory|                           A_im_12|         array|
+|A_im_12_we0       |  out|    1|   ap_memory|                           A_im_12|         array|
+|A_im_12_d0        |  out|   32|   ap_memory|                           A_im_12|         array|
+|A_im_11_address0  |  out|    4|   ap_memory|                           A_im_11|         array|
+|A_im_11_ce0       |  out|    1|   ap_memory|                           A_im_11|         array|
+|A_im_11_we0       |  out|    1|   ap_memory|                           A_im_11|         array|
+|A_im_11_d0        |  out|   32|   ap_memory|                           A_im_11|         array|
+|A_im_10_address0  |  out|    4|   ap_memory|                           A_im_10|         array|
+|A_im_10_ce0       |  out|    1|   ap_memory|                           A_im_10|         array|
+|A_im_10_we0       |  out|    1|   ap_memory|                           A_im_10|         array|
+|A_im_10_d0        |  out|   32|   ap_memory|                           A_im_10|         array|
+|A_im_9_address0   |  out|    4|   ap_memory|                            A_im_9|         array|
+|A_im_9_ce0        |  out|    1|   ap_memory|                            A_im_9|         array|
+|A_im_9_we0        |  out|    1|   ap_memory|                            A_im_9|         array|
+|A_im_9_d0         |  out|   32|   ap_memory|                            A_im_9|         array|
+|A_im_8_address0   |  out|    4|   ap_memory|                            A_im_8|         array|
+|A_im_8_ce0        |  out|    1|   ap_memory|                            A_im_8|         array|
+|A_im_8_we0        |  out|    1|   ap_memory|                            A_im_8|         array|
+|A_im_8_d0         |  out|   32|   ap_memory|                            A_im_8|         array|
+|A_im_7_address0   |  out|    4|   ap_memory|                            A_im_7|         array|
+|A_im_7_ce0        |  out|    1|   ap_memory|                            A_im_7|         array|
+|A_im_7_we0        |  out|    1|   ap_memory|                            A_im_7|         array|
+|A_im_7_d0         |  out|   32|   ap_memory|                            A_im_7|         array|
+|A_im_6_address0   |  out|    4|   ap_memory|                            A_im_6|         array|
+|A_im_6_ce0        |  out|    1|   ap_memory|                            A_im_6|         array|
+|A_im_6_we0        |  out|    1|   ap_memory|                            A_im_6|         array|
+|A_im_6_d0         |  out|   32|   ap_memory|                            A_im_6|         array|
+|A_im_5_address0   |  out|    4|   ap_memory|                            A_im_5|         array|
+|A_im_5_ce0        |  out|    1|   ap_memory|                            A_im_5|         array|
+|A_im_5_we0        |  out|    1|   ap_memory|                            A_im_5|         array|
+|A_im_5_d0         |  out|   32|   ap_memory|                            A_im_5|         array|
+|A_im_4_address0   |  out|    4|   ap_memory|                            A_im_4|         array|
+|A_im_4_ce0        |  out|    1|   ap_memory|                            A_im_4|         array|
+|A_im_4_we0        |  out|    1|   ap_memory|                            A_im_4|         array|
+|A_im_4_d0         |  out|   32|   ap_memory|                            A_im_4|         array|
+|A_im_3_address0   |  out|    4|   ap_memory|                            A_im_3|         array|
+|A_im_3_ce0        |  out|    1|   ap_memory|                            A_im_3|         array|
+|A_im_3_we0        |  out|    1|   ap_memory|                            A_im_3|         array|
+|A_im_3_d0         |  out|   32|   ap_memory|                            A_im_3|         array|
+|A_im_2_address0   |  out|    4|   ap_memory|                            A_im_2|         array|
+|A_im_2_ce0        |  out|    1|   ap_memory|                            A_im_2|         array|
+|A_im_2_we0        |  out|    1|   ap_memory|                            A_im_2|         array|
+|A_im_2_d0         |  out|   32|   ap_memory|                            A_im_2|         array|
+|A_im_1_address0   |  out|    4|   ap_memory|                            A_im_1|         array|
+|A_im_1_ce0        |  out|    1|   ap_memory|                            A_im_1|         array|
+|A_im_1_we0        |  out|    1|   ap_memory|                            A_im_1|         array|
+|A_im_1_d0         |  out|   32|   ap_memory|                            A_im_1|         array|
+|A_im_address0     |  out|    4|   ap_memory|                              A_im|         array|
+|A_im_ce0          |  out|    1|   ap_memory|                              A_im|         array|
+|A_im_we0          |  out|    1|   ap_memory|                              A_im|         array|
+|A_im_d0           |  out|   32|   ap_memory|                              A_im|         array|
+|A_stream_TREADY   |  out|    1|        axis|                 A_stream_V_dest_V|       pointer|
+|A_stream_TDEST    |   in|    2|        axis|                 A_stream_V_dest_V|       pointer|
+|A_stream_TKEEP    |   in|    4|        axis|                 A_stream_V_keep_V|       pointer|
+|A_stream_TSTRB    |   in|    4|        axis|                 A_stream_V_strb_V|       pointer|
+|A_stream_TLAST    |   in|    1|        axis|                 A_stream_V_last_V|       pointer|
++------------------+-----+-----+------------+----------------------------------+--------------+
+
