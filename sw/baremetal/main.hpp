@@ -100,7 +100,7 @@ typedef uint32_t u32;
 #define TX_BD_SPACE_BASE  (BD_MEM_BASE)
 #define RX_BD_SPACE_BASE  (BD_MEM_BASE + 0x1000U)
 #define BD_SPACE_BYTES    0x1000U
-#define MARK_UNCACHEABLE  0x701U   // A9 section: non-cacheable, non-bufferable
+#define MARK_UNCACHEABLE  0x11DE2U // Xilinx NORM_NONCACHE (W4 board run: 0x701 has desc type 01 = coarse page table -> data abort in memset of BD ring)
 #endif // !HOST_TEST
 
 // -- Bit-exact float <-> uint32 reinterpret (mirrors the HLS f32_bits) ----

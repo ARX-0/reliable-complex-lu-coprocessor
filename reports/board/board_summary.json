@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "board": "PYNQ-Z2 (xc7z020), JTAG, FT2232H 0403:6010",
+  "bitstream": "<hw>/vivado/W4/lup_W4.runs/impl_1/design_1_wrapper.bit",
+  "xsa": "<hw>/vivado/W4/design_1_wrapper.xsa",
+  "elf": "<hw>/board/app/build/app_component.elf",
+  "console": "PS UART0 (/dev/ttyUSB1, 115200 8N1) - new XSA uses UART, not DCC",
+  "base_addresses": {"axi_dma_0": "0x41E00000", "axi_dma_1": "0x41E10000", "lup_accel_0": "0x40000000"},
+  "ddr_check": "OK - 4 patterns read back correctly at 0x00100000, 0x00800000, 0x08000000, 0x1FF00000 (ddr_diag_W4.log)",
+  "verdict": "ALL PASS",
+  "frames_run": 94,
+  "pass": 94,
+  "fail": 0,
+  "sweep": {"pass": 30, "fail": 0},
+  "random_campaign": {"pass": 64, "fail": 0},
+  "per_family": {"dominant-complex": "21/21", "dominant-real": "14/14", "zero-matrix": "19/19", "tiny-pivot": "28/28", "rank-deficient": "12/12"},
+  "error_stats_max": {"reconstruct_LU_minus_A_rel": "2.381658e-07", "elementwise_vs_golden": "3.543469e-06", "determinant_rel": "5.266273e-07", "solve_residual": "9.037332e-08", "condition_side_channel": "7.041161e-08"},
+  "benchmark": "INVALID - app printed 0.000000e+00 us for all latencies and inf frames/s, inf GFLOPS (timer read 0 / xiltimer not ticking); no timing numbers measured",
+  "app_change_vs_VITIS_PS": "main.hpp MARK_UNCACHEABLE 0x701 -> 0x11DE2 (0x701 is a coarse-page-table descriptor; caused a data abort in memset of the BD ring). Verification logic unchanged.",
+  "log": "<hw>/board/board_run_W4.log"
+}

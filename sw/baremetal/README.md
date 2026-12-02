@@ -70,3 +70,11 @@ An early XSA declared the PYNQ-Z2 board but left the PS7 DDR at Vivado's default
 `../scripts/diag_ddr.sh` diagnoses this (OCM works, DDR does not). The block design in this
 repository applies the PYNQ-Z2 board preset to the PS, which fixes it; the script is kept as a
 sanity check after any PS7 change (expect `RESULT: DDR OK`).
+
+## On-board result (v1.0, W = 4)
+With the v1.0 hardware export (PYNQ-Z2 board preset applied, so PS DDR works), the application passed **94/94 frames** (30-frame order sweep + 64 random frames over five families) against the on-target double-precision golden LU; see `reports/board/`.
+
+Notes from that run:
+- Console output goes to **PS UART0** (`/dev/ttyUSB1`, 115200 8N1) with this XSA, not to the JTAG DCC.
+- `MARK_UNCACHEABLE` is `0x11DE2` (normal, non-cacheable section). The earlier value `0x701` is a coarse-page-table descriptor and caused a data abort while clearing the BD ring.
+- Known issue: the benchmark timer printed zero elapsed time in this build (xiltimer not ticking), so throughput/latency figures from the board are not reported; use the HLS/RTL-simulation latencies in `reports/`.

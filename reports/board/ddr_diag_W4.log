@@ -1,0 +1,32 @@
+==> starting hw_server on 127.0.0.1:3121
+==> hw_server up
+==> DAP healthy (Cortex-A9 targets visible)
+==> running DDR diagnostic (no ELF is loaded)
+
+TARGETS:
+== rst -system ==
+state: Stopped: (Suspended)
+--- BEFORE ps7_init ---
+  DDRC ctrl              0xF8006000   = 0x00000200
+  DDRC mode_sts          0xF8006054   = 0x00000000
+  DDRIOB DCI status      0xF8000B74   = 0x0000204F
+  DDR_CLK_CTRL           0xF8000124   = 0x18400003
+== ps7_init ==
+  ps7_init returned ok
+--- AFTER ps7_init ---
+  DDRC ctrl              0xF8006000   = 0x00000085
+  DDRC mode_sts          0xF8006054   = 0x00000001
+  DDRIOB DCI status      0xF8000B74   = 0x00003057
+  DDR_CLK_CTRL           0xF8000124   = 0x0C200003
+== memory test (write 4 patterns, read each back) ==
+                                     DEADBEEF   A5A5A5A5   00000000   FFFFFFFF
+  OCM  low               0x00020000    0xDEADBEEF 0xA5A5A5A5 0x00000000 0xFFFFFFFF  => WORKS
+  OCM  low               0x0002FFF0    0xDEADBEEF 0xA5A5A5A5 0x00000000 0xFFFFFFFF  => WORKS
+  OCM  high              0xFFFF0000    0xDEADBEEF 0xA5A5A5A5 0x00000000 0xFFFFFFFF  => WORKS
+  DDR  @1MB              0x00100000    0xDEADBEEF 0xA5A5A5A5 0x00000000 0xFFFFFFFF  => WORKS
+  DDR  @8MB              0x00800000    0xDEADBEEF 0xA5A5A5A5 0x00000000 0xFFFFFFFF  => WORKS
+  DDR  @128MB            0x08000000    0xDEADBEEF 0xA5A5A5A5 0x00000000 0xFFFFFFFF  => WORKS
+  DDR  @511MB            0x1FF00000    0xDEADBEEF 0xA5A5A5A5 0x00000000 0xFFFFFFFF  => WORKS
+RESULT: DDR OK  -- app_component.elf can be loaded at 0x00100000.
+DIAG_DDR_DONE
+

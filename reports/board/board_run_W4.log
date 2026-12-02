@@ -1,0 +1,44 @@
+
+============================================================
+  lup_accel - baremetal driver + rigorous on-target suite
+  PYNQ-Z2 | Cortex-A9 | DMA0 SG + DMA1 simple | MAX_N=16
+============================================================
+
+DMA0: SG init OK (base=0x41E00000, TX BD@0x10000000, RX BD@0x10001000)
+DMA1: simple init OK (base=0x41E10000)
+IP : lup_accel init OK (base=0x40000000, idle=1)
+
+-- SWEEP: 5 families x 6 edge orders --
+  sweep done: 30 pass, 0 fail
+
+-- RANDOM CAMPAIGN: 64 frames --
+  random done: 64 pass, 0 fail
+
+-- BENCHMARK: dominant-complex, n=16, 200 frames --
+  mean wall     : 0.000000e+00 us
+    t_pack      : 0.000000e+00 us
+    t_flush     : 0.000000e+00 us
+    t_trigger   : 0.000000e+00 us
+    t_poll      : 0.000000e+00 us
+  frames/s      : inf
+  GFLOPS        : inf
+  ping-pong model (projected, not measured):
+    mean sched  : 0.000000e+00 us  -> 0.000000e+00 frames/s
+
+-- PER-FAMILY RESULTS --
+  dominant-complex :  21/ 21 PASS
+  dominant-real    :  14/ 14 PASS
+  zero-matrix      :  19/ 19 PASS
+  tiny-pivot       :  28/ 28 PASS
+  rank-deficient   :  12/ 12 PASS
+
+-- ERROR STATISTICS (numeric-profile frames) --
+  reconstruct |LU-A|/|A| : max=2.381658e-07 rms=1.000189e-07
+  elementwise vs golden  : max=3.543469e-06 rms=1.065600e-06
+  determinant rel.       : max=5.266273e-07 rms=1.803819e-07
+  solve residual         : max=9.037332e-08 rms=6.040486e-08
+  condition side-channel : max=7.041161e-08 rms=3.044993e-08
+
+============================================================
+  TOTAL: 94 pass, 0 fail  ->  ALL PASS
+============================================================
